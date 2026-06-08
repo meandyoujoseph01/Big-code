@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigVideo - AI Video Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#grad)"/>
+                        <polygon points="13,9 13,23 24,16" fill="white"/>
+                        <defs>
+                            <linearGradient id="grad" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#7C3AED"/>
+                                <stop offset="100%" stop-color="#EC4899"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>BigVideo</h1>
+            </div>
+            <p class="tagline">AI Video Generator powered by Runway ML</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Prompt Section -->
+            <section class="prompt-section">
+                <div class="prompt-card">
+                    <h2>Create Your Video</h2>
+                    <div class="form-group">
+                        <label for="prompt">Describe your video</label>
+                        <textarea
+                            id="prompt"
+                            placeholder="A cinematic shot of a golden retriever running through a sunlit meadow, slow motion, 4K quality..."
+                            rows="4"
+                            maxlength="1000"
+                        ></textarea>
+                        <span class="char-count"><span id="charCount">0</span>/1000</span>
+                    </div>
+
+                    <div class="options-row">
+                        <div class="form-group">
+                            <label for="duration">Duration</label>
+                            <select id="duration">
+                                <option value="5" selected>5 seconds</option>
+                                <option value="10">10 seconds</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ratio">Aspect Ratio</label>
+                            <select id="ratio">
+                                <option value="16:9" selected>16:9 (Landscape)</option>
+                                <option value="9:16">9:16 (Portrait)</option>
+                                <option value="1:1">1:1 (Square)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="btn-generate">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2L12.5 7.5L18 10L12.5 12.5L10 18L7.5 12.5L2 10L7.5 7.5L10 2Z" fill="currentColor"/>
+                        </svg>
+                        Generate Video
+                    </button>
+                </div>
+            </section>
+
+            <!-- Status Section (hidden by default) -->
+            <section id="statusSection" class="status-section hidden">
+                <div class="status-card">
+                    <div class="status-header">
+                        <div class="spinner" id="spinner"></div>
+                        <h3 id="statusText">Starting generation...</h3>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <p class="status-detail" id="statusDetail">Your video is being generated. This may take 1-2 minutes.</p>
+                </div>
+            </section>
+
+            <!-- Result Section (hidden by default) -->
+            <section id="resultSection" class="result-section hidden">
+                <div class="result-card">
+                    <h3>Your Video is Ready!</h3>
+                    <div class="video-container">
+                        <video id="resultVideo" controls autoplay loop></video>
+                    </div>
+                    <div class="result-actions">
+                        <a id="downloadBtn" class="btn-download" download="bigvideo.mp4">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M9 2v10M9 12l-4-4M9 12l4-4M2 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Download Video
+                        </a>
+                        <button id="newVideoBtn" class="btn-new">Generate Another</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section (hidden by default) -->
+            <section id="errorSection" class="error-section hidden">
+                <div class="error-card">
+                    <h3>Generation Failed</h3>
+                    <p id="errorText"></p>
+                    <button id="retryBtn" class="btn-new">Try Again</button>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section class="gallery-section">
+                <h2>Recent Generations</h2>
+                <div id="gallery" class="gallery">
+                    <p class="gallery-empty">No videos generated yet. Create your first one above!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>BigVideo &copy; 2025 &mdash; Powered by <a href="https://runwayml.com" target="_blank">Runway ML</a></p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
